@@ -29,6 +29,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Chakra+Petch:ital,wght@0,500;0,600;0,700;1,600;1,700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/fixcore.css?v=23">
+<link rel="stylesheet" href="assets/benchmarks.css?v=1">
 <script src="assets/login-2fa.js?v=1"></script>
 <script src="assets/site-status.js?v=1"></script>
 </head>
@@ -217,6 +218,25 @@
           <p>Background monitoring catches new issues early, so your PC stays fast instead of slowly drifting back down.</p>
         </li>
       </ol>
+    </div>
+  </section>
+
+  <!-- RESULTS (shared from the app's Benchmark page; hidden until there is at least one) -->
+  <section class="section results" id="results" data-api="https://web-production-fae792.up.railway.app" hidden>
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Results</span>
+        <h2>Real results from <span class="accent">FixCore users</span></h2>
+        <p>Before-and-after benchmarks that users chose to share from the FixCore app.</p>
+      </div>
+      <div class="results-bar">
+        <button class="results-tab" type="button" data-product="" aria-pressed="true">All</button>
+        <button class="results-tab" type="button" data-product="fixcore21" aria-pressed="false">FixCore 2.1</button>
+        <button class="results-tab" type="button" data-product="ultimate" aria-pressed="false">FixCore Ultimate</button>
+        <span class="results-avg" id="resultsAvg"></span>
+      </div>
+      <div class="results-grid" id="resultsGrid" aria-live="polite"></div>
+      <p class="results-note">Shared by users and measured on their own PCs, so results vary. The FPS test measures CPU-side frame time, not your GPU.</p>
     </div>
   </section>
 
@@ -1738,5 +1758,6 @@
 </script>
 <script src="assets/payout-prefill.js?v=1"></script>
 <script src="assets/fixcore-shell.js?v=22"></script>
+<script src="assets/benchmarks.js?v=1" defer></script>
 </body>
 </html>
