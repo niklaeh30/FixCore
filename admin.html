@@ -229,6 +229,16 @@
         <div id="appsPages" class="apps-pages"></div>
       </section>
 
+      <section class="admin-block" id="benchBlock">
+        <h2>Shared benchmark results</h2>
+        <p>Results people chose to publish from the app. They show on the front page. Remove anything that shouldn't be there.</p>
+        <div class="table-wrap"><table class="admin-table">
+          <thead><tr><th>Date</th><th>User</th><th>App</th><th>Score</th><th>Text</th><th></th></tr></thead>
+          <tbody id="benchBody"><tr><td colspan="6" class="admin-msg">Loading…</td></tr></tbody>
+        </table></div>
+        <p class="admin-msg" id="benchMsg"></p>
+      </section>
+
       <section class="admin-block" id="appsBansBlock">
         <h2>Blocked from the apps</h2>
         <p>People you signed out with a time limit or for good. They're signed out again straight away if they try to open FixCore. Blocks end by themselves when the time is up.</p>
@@ -357,6 +367,6 @@
     </div>
   </div>
 </main>
-<script src="assets/admin.js?v=12"></script>
+<script src="assets/admin.js?v=13"></script>
 </body>
 </html>

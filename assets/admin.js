@@ -628,6 +628,33 @@
   });
   setInterval(function(){ if (!document.hidden){ loadAppsLive(); loadBans(); } }, 15000);
 
+  // ---------- shared benchmark results ----------
+  var BENCH_APPS = { fixcore21: 'FixCore 2.1', ultimate: 'FixCore Ultimate' };
+  function loadBenchmarks(){
+    api('/api/admin/benchmarks').then(function(r){
+      var body = document.getElementById('benchBody');
+      if (!r.ok){ body.innerHTML = '<tr><td colspan="6" class="admin-msg">' + esc((r.d && r.d.error) || 'Could not load.') + '</td></tr>'; return; }
+      var items = r.d.items || [];
+      body.innerHTML = items.length ? items.map(function(x){
+        return '<tr><td>' + esc(new Date(x.createdAt * 1000).toISOString().slice(0, 16).replace('T', ' ')) + '</td>' +
+          '<td><b>' + esc(x.name) + '</b></td><td>' + esc(BENCH_APPS[x.product] || x.product) + '</td>' +
+          '<td>' + esc(x.scoreBefore + ' \u2192 ' + x.scoreAfter) + '</td><td>' + esc(x.text || '\u2014') + '</td>' +
+          '<td><button type="button" class="btn btn-ghost btn-sm" data-bench-del="' + esc(x.id) + '" data-name="' + esc(x.name) + '">Remove</button></td></tr>';
+      }).join('') : '<tr><td colspan="6" class="admin-msg">Nobody has shared a result yet.</td></tr>';
+    });
+  }
+  document.getElementById('benchBody').addEventListener('click', function(e){
+    var b = e.target.closest('button[data-bench-del]');
+    if (!b) return;
+    var name = b.getAttribute('data-name'), m = document.getElementById('benchMsg');
+    if (!window.confirm('Remove ' + name + '\u2019s shared result from the website?')) return;
+    b.disabled = true;
+    api('/api/admin/benchmarks/' + encodeURIComponent(b.getAttribute('data-bench-del')), { method: 'DELETE' }).then(function(r){
+      m.textContent = r.ok ? 'Removed.' : ((r.d && r.d.error) || 'Could not remove it.');
+      loadBenchmarks();
+    }).catch(function(){ m.textContent = 'Could not reach the server.'; b.disabled = false; });
+  });
+
   // ---------- emergency shutdown ----------
   function sinceText(iso){
     var t = new Date(iso).getTime();
@@ -859,7 +886,7 @@
       });
       gate.hidden = true; app.hidden = false;
       loadOverview(); loadPayouts(); loadAccounts(); loadSales();
-      loadEmergency(); loadAppCfg(); loadAppsLive(); loadAppsUsage(); loadBans(); loadFeatures(); loadBanner(); loadStats(); loadAlerts(); startStatus(); loadOrders(); loadPromos(); loadNewsletterCounts();
+      loadEmergency(); loadAppCfg(); loadAppsLive(); loadAppsUsage(); loadBans(); loadBenchmarks(); loadFeatures(); loadBanner(); loadStats(); loadAlerts(); startStatus(); loadOrders(); loadPromos(); loadNewsletterCounts();
       return;
     }
     var code = r.d && r.d.code;
